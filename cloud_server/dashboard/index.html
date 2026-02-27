@@ -5,32 +5,49 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Smart Pest Edge Trap Dashboard</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link rel="stylesheet" href="/dashboard/static/style.css" />
+    <link rel="stylesheet" href="/dashboard/static/style.css?v=20260227" />
   </head>
   <body>
-    <header>
-      <h1>Smart Pest Edge Trap</h1>
-      <p>Realtime + Synced Telemetry Monitoring</p>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <header class="hero glass-card motion-fade-in">
+      <div>
+        <h1>Smart Pest Edge Trap</h1>
+        <p>Neural Edge Detection • Offline Resilience • Cloud Sync</p>
+      </div>
+      <div class="meta-chip">Realtime + Synced Telemetry</div>
     </header>
 
-    <main class="grid">
-      <section class="card">
-        <h2>Pest Counts</h2>
-        <canvas id="pestChart"></canvas>
-        <div id="statsMeta"></div>
+    <main class="grid motion-rise-in">
+      <section class="card glass-card neu-card">
+        <div class="section-head">
+          <h2>Pest Counts</h2>
+          <span class="pill">Chart.js Live</span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="pestChart"></canvas>
+        </div>
+        <div id="statsMeta" class="stats-grid"></div>
       </section>
 
-      <section class="card">
-        <h2>Devices</h2>
+      <section class="card glass-card neu-card">
+        <div class="section-head">
+          <h2>Devices</h2>
+          <span class="pill">Health Monitor</span>
+        </div>
         <ul id="deviceList" class="list"></ul>
       </section>
 
-      <section class="card full-width">
-        <h2>Alerts</h2>
+      <section class="card glass-card neu-card full-width">
+        <div class="section-head">
+          <h2>Alerts</h2>
+          <span class="pill">Threshold Engine</span>
+        </div>
         <ul id="alertPanel" class="list"></ul>
       </section>
     </main>
 
-    <script src="/dashboard/static/charts.js"></script>
+    <script src="/dashboard/static/charts.js?v=20260227"></script>
   </body>
 </html>

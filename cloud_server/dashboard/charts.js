@@ -21,15 +21,47 @@ function renderChart(totals) {
         {
           label: "Pest Count",
           data: values,
+          borderRadius: 10,
+          backgroundColor: "rgba(99, 102, 241, 0.72)",
+          borderColor: "rgba(79, 70, 229, 0.98)",
           borderWidth: 1,
         },
       ],
     },
     options: {
       responsive: true,
+      maintainAspectRatio: false,
+      animation: {
+        duration: 650,
+        easing: "easeOutQuart",
+      },
+      plugins: {
+        legend: {
+          labels: {
+            color: "#334155",
+            font: {
+              weight: "600",
+            },
+          },
+        },
+      },
       scales: {
+        x: {
+          ticks: {
+            color: "#334155",
+          },
+          grid: {
+            color: "rgba(148, 163, 184, 0.18)",
+          },
+        },
         y: {
           beginAtZero: true,
+          ticks: {
+            color: "#334155",
+          },
+          grid: {
+            color: "rgba(148, 163, 184, 0.18)",
+          },
         },
       },
     },
@@ -44,15 +76,17 @@ function renderDevices(devices) {
   }
   devices.forEach((d) => {
     const badgeClass = d.status === "ONLINE" ? "online" : "offline";
-    const warning =
-      d.status === "OFFLINE" ? "<span class='warning'>Device offline</span>" : "";
+    const warning = d.status === "OFFLINE" ? "<span class='warning'>Device offline</span>" : "";
     const li = document.createElement("li");
+    li.classList.add("pulse");
     li.innerHTML = `
-      <strong>${d.device_id}</strong>
-      <span class="badge ${badgeClass}">${d.status}</span>
-      <div>Location: ${d.location || "N/A"}</div>
-      <div>Last seen: ${new Date(d.last_seen).toLocaleString()}</div>
-      <div>${warning}</div>
+      <div class="row-main">
+        <strong>${d.device_id}</strong>
+        <span class="badge ${badgeClass}">${d.status}</span>
+      </div>
+      <div class="device-meta">Location: ${d.location || "N/A"}</div>
+      <div class="device-meta">Last seen: ${new Date(d.last_seen).toLocaleString()}</div>
+      <div class="device-meta">${warning}</div>
     `;
     deviceList.appendChild(li);
   });
@@ -66,13 +100,35 @@ function renderAlerts(alerts) {
   }
   alerts.forEach((a) => {
     const li = document.createElement("li");
+    li.classList.add("pulse");
     li.innerHTML = `
-      <strong>${a.device_id}</strong> | ${a.pest_type} (${a.count}/${a.threshold})
-      <div>${a.message}</div>
-      <small>${new Date(a.timestamp).toLocaleString()}</small>
+      <div class="row-main">
+        <span class="alert-title">${a.device_id}</span>
+        <span class="badge offline">${a.pest_type.toUpperCase()}</span>
+      </div>
+      <div class="alert-meta">Count: ${a.count} / Threshold: ${a.threshold}</div>
+      <div class="alert-meta">${a.message}</div>
+      <div class="alert-meta">${new Date(a.timestamp).toLocaleString()}</div>
     `;
     alertPanel.appendChild(li);
   });
+}
+
+function renderStatsMeta(stats) {
+  statsMeta.innerHTML = `
+    <div class="stat-card">
+      <div class="k">Records</div>
+      <div class="v">${stats.records_considered ?? 0}</div>
+    </div>
+    <div class="stat-card">
+      <div class="k">Realtime</div>
+      <div class="v">${stats.realtime_points ?? 0}</div>
+    </div>
+    <div class="stat-card">
+      <div class="k">Synced</div>
+      <div class="v">${stats.synced_points ?? 0}</div>
+    </div>
+  `;
 }
 
 async function fetchData() {
@@ -89,11 +145,7 @@ async function fetchData() {
   renderChart(stats.totals || {});
   renderDevices(devices || []);
   renderAlerts(alerts || []);
-
-  statsMeta.innerHTML = `
-    <p>Records considered: ${stats.records_considered ?? 0}</p>
-    <p>Realtime points: ${stats.realtime_points ?? 0} | Synced points: ${stats.synced_points ?? 0}</p>
-  `;
+  renderStatsMeta(stats);
 }
 
 fetchData();
