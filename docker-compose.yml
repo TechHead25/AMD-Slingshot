@@ -1,0 +1,37 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: pestdb
+      POSTGRES_USER: pest
+      POSTGRES_PASSWORD: pest
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  server:
+    build:
+      context: .
+      dockerfile: docker/server.Dockerfile
+    environment:
+      DATABASE_URL: postgresql+psycopg://pest:pest@db:5432/pestdb
+    depends_on:
+      - db
+    ports:
+      - "8000:8000"
+
+  edge:
+    build:
+      context: .
+      dockerfile: docker/edge.Dockerfile
+    depends_on:
+      - server
+    volumes:
+      - ./edge_device_linux/storage:/app/edge_device_linux/storage
+      - ./sample_insects:/app/sample_insects
+
+volumes:
+  pgdata:

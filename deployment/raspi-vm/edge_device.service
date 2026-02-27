@@ -1,0 +1,16 @@
+[Unit]
+Description=Smart Pest Edge Device Runtime
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/opt/smart-pest-edge-trap
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/smart-pest-edge-trap/.venv/bin/python -m edge_device_linux.main --config edge_device_linux/config.yaml --demo-images sample_insects
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

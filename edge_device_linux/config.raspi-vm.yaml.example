@@ -1,0 +1,14 @@
+device_id: "edge-pi-vm-001"
+location: "Farm Block VM"
+server_url: "http://192.168.1.50:8000"
+capture_interval_sec: 5
+retry_interval_sec: 8
+model_path: "edge_device_linux/model/model.tflite"
+labels_path: "edge_device_linux/infer/pest_labels.txt"
+local_storage_path: "edge_device_linux/storage/fallback.db"
+local_log_path: "edge_device_linux/storage/local_detections.jsonl"
+heartbeat_interval_sec: 15
+model_input_width: 224
+model_input_height: 224
+reset_interval_sec: 300
+request_timeout_sec: 5

@@ -1,0 +1,7 @@
+dataset_dir: "ai_training/dataset"
+output_dir: "ai_training/output"
+image_width: 224
+image_height: 224
+batch_size: 32
+epochs: 5
+validation_split: 0.2
