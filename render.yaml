@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: smart-pest-edge-trap-server
+    env: python
+    plan: free
+    rootDir: .
+    buildCommand: pip install -r cloud_server/requirements.txt
+    startCommand: uvicorn cloud_server.app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: smart-pest-edge-trap-db
+          property: connectionString
+      - key: PYTHON_VERSION
+        value: 3.11.9
+
+databases:
+  - name: smart-pest-edge-trap-db
+    plan: free

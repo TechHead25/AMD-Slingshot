@@ -297,3 +297,53 @@ Device status should show `ONLINE` and telemetry should increase over time.
 3. Show edge keeps detecting and buffering locally.
 4. Restart cloud server.
 5. Show `/pest-stats` `synced_points` increases and edge returns to `ONLINE`.
+
+## Deploy Backend on Render
+
+This repo includes a Render Blueprint file: `render.yaml`.
+
+### 1) Push latest code to GitHub
+
+```bash
+git add .
+git commit -m "Prepare Render deployment"
+git push origin main
+```
+
+### 2) Create service in Render
+
+1. Open Render dashboard.
+2. Click **New +** → **Blueprint**.
+3. Connect your GitHub repo.
+4. Select branch `main`.
+5. Render reads `render.yaml` and creates:
+  - Web service: `smart-pest-edge-trap-server`
+  - Managed Postgres: `smart-pest-edge-trap-db`
+
+### 3) Wait for deploy to finish
+
+- Build command: `pip install -r cloud_server/requirements.txt`
+- Start command: `uvicorn cloud_server.app.main:app --host 0.0.0.0 --port $PORT`
+
+### 4) Validate
+
+Use your Render URL (example):
+
+```bash
+https://smart-pest-edge-trap-server.onrender.com/health
+https://smart-pest-edge-trap-server.onrender.com/dashboard
+```
+
+### 5) Point edge devices to Render
+
+In edge config (`edge_device_linux/config.yaml`):
+
+```yaml
+server_url: "https://smart-pest-edge-trap-server.onrender.com"
+```
+
+### Notes
+
+- Free tier may sleep after inactivity (cold starts).
+- Keep `https://` in edge `server_url` for Render.
+- Render DB URLs are automatically normalized in backend code.
