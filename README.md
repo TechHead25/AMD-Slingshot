@@ -320,6 +320,11 @@ git push origin main
   - Web service: `smart-pest-edge-trap-server`
   - Managed Postgres: `smart-pest-edge-trap-db`
 
+If deploying manually (without Blueprint), set runtime version explicitly:
+
+- Environment variable: `PYTHON_VERSION=3.11.9`
+- This repo also includes `.python-version` with `3.11.9`
+
 ### 3) Wait for deploy to finish
 
 - Build command: `pip install -r cloud_server/requirements.txt`
@@ -347,3 +352,4 @@ server_url: "https://smart-pest-edge-trap-server.onrender.com"
 - Free tier may sleep after inactivity (cold starts).
 - Keep `https://` in edge `server_url` for Render.
 - Render DB URLs are automatically normalized in backend code.
+- If you see `pydantic-core` metadata/build errors with Rust/maturin, your service is likely using Python 3.14. Set `PYTHON_VERSION=3.11.9` and redeploy with **Clear build cache**.
